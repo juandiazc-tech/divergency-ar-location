@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AR GPS</title>
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.7/three.js/build/ar-threex-location-only.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.7/aframe/build/aframe-ar.js"></script>
+  <script src="shared/events.js"></script>
+  <script src="features/ar-scene/visible-within.js"></script>
+  <link rel="stylesheet" href="shared/tokens.css">
+  <link rel="stylesheet" href="shared/base.css">
+  <link rel="stylesheet" href="features/map/map.css">
+  <link rel="stylesheet" href="features/navigation/navigation.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0; overflow:hidden;">
+  <a-scene
+    vr-mode-ui="enabled: false"
+    arjs="sourceType: webcam; videoTexture: true; debugUIEnabled: false"
+    renderer="antialias: true; alpha: true; colorManagement: true">
+
+    <a-camera gps-new-camera="gpsMinDistance: 5"></a-camera>
+
+    <!-- Luces: sin esto los materiales del GLB se ven negros -->
+    <a-entity light="type: ambient; intensity: 0.9"></a-entity>
+    <a-entity light="type: directional; intensity: 0.7" position="1 2 1"></a-entity>
+
+    <!-- Las entidades de modelos se inyectan en runtime desde
+         features/ar-scene/load-models.js a partir del doc Firestore models/config. -->
+  </a-scene>
+
+  <!-- Panel superior: tus coords + selector de destino + HUD de navegación -->
+  <div id="coords-panel">
+    <div class="row"><span class="label user">TÚ:</span><span id="user-coords">buscando…</span></div>
+    <div class="row select-row">
+      <label class="label model" for="target-select">DESTINO:</label>
+      <select id="target-select" aria-label="Elegir modelo destino">
+        <option value="auto">Auto (más cercano)</option>
+      </select>
+    </div>
+    <div class="row"><span class="label model">COORDS:</span><span id="model-coords">—</span></div>
+    <div class="row nav-row">
+      <div id="nav-arrow">
+        <svg width="34" height="34" viewBox="0 0 34 34">
+          <polygon points="17,3 29,28 17,22 5,28"/>
+        </svg>
+      </div>
+      <div id="nav-info">
+        <div id="nav-instruction">Esperando GPS y brújula…</div>
+        <div class="nav-meta">
+          <span id="nav-distance">— m</span>
+          <span id="nav-eta"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimapa expandible (solo visualización; edición vive en admin.html) -->
+  <div id="minimap">
+    <div id="map"></div>
+    <button id="toggle-satellite" aria-label="Cambiar a satélite" title="Cambiar a satélite">SAT</button>
+    <button id="toggle-map" aria-label="Expandir mapa" title="Expandir mapa">⤢</button>
+    <div id="distance">— m</div>
+  </div>
+
+  <!-- Gestos (rotar/escalar) en archivo aparte -->
+  <script src="features/ar-scene/gestures.js"></script>
+
+  <!-- Lógica del minimapa (registra listener de MODELS_LOADED antes del await del SDK) -->
+  <script type="module" src="features/map/map.js"></script>
+
+  <!-- Lee la config desde Firestore + render dinámico de entidades AR.
+       Si carga antes que el SDK de Google Maps, MODELS_LOADED se buffea
+       en map.js — el listener ya estaba registrado sync. -->
+  <script type="module" src="features/ar-scene/load-models.js"></script>
+</body>
+</html>

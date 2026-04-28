@@ -1,0 +1,90 @@
+/* ============================================================
+   navigation.css — Panel de coordenadas + HUD de navegación
+   (flecha relativa + instrucción textual + distancia).
+   El markup vive en index.html; los valores los actualiza
+   features/map/map.js (`updateCoordsPanel`, `updateNavigation`).
+   ============================================================ */
+
+#coords-panel {
+  position: fixed; top: 12px; left: 12px; right: 12px;
+  background: color-mix(in srgb, var(--brand-azul-medianoche) 82%, transparent);
+  color: var(--brand-blanco);
+  padding: 8px 12px; border-radius: 10px;
+  z-index: 900;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  font-family: var(--font-body);
+  font-size: 12px; line-height: 1.5;
+  max-width: 420px; margin: 0 auto;
+}
+#coords-panel .row {
+  display: flex; justify-content: space-between; gap: 8px;
+}
+#coords-panel .label { font-weight: var(--weight-body-medium); }
+#coords-panel .label.user  { color: var(--brand-cian); }
+#coords-panel .label.model { color: var(--brand-blanco); opacity: 0.72; }
+
+/* -------- Fila de navegación (flecha + instrucción) -------- */
+#coords-panel .nav-row {
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid color-mix(in srgb, var(--brand-cian) 25%, transparent);
+  justify-content: flex-start;
+}
+#nav-arrow svg { transition: transform 0.18s ease; display: block; }
+#nav-arrow polygon {
+  fill: var(--brand-cian);
+  stroke: var(--brand-azul-medianoche);
+  stroke-width: 1.5;
+}
+#nav-info { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+#nav-instruction {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display-bold); font-size: 15px;
+  color: var(--brand-cian);
+}
+.nav-meta { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+#nav-distance { font-size: 12px; color: var(--brand-gris-300); }
+#nav-eta {
+  font-size: 11px;
+  color: var(--brand-cian);
+  font-weight: var(--weight-body-medium);
+  letter-spacing: 0.3px;
+}
+#nav-eta:empty { display: none; }
+
+/* -------- Selector de destino -------- */
+#coords-panel .select-row {
+  align-items: center;
+  gap: 8px;
+}
+#target-select {
+  flex: 1;
+  min-width: 0;
+  background: color-mix(in srgb, var(--brand-azul-marino) 78%, transparent);
+  color: var(--brand-blanco);
+  border: 1px solid color-mix(in srgb, var(--brand-cian) 35%, transparent);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: var(--weight-body-medium);
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--brand-cian) 50%),
+                    linear-gradient(135deg, var(--brand-cian) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 24px;
+}
+#target-select:focus {
+  border-color: var(--brand-cian);
+}
+#target-select option {
+  background: var(--brand-azul-medianoche);
+  color: var(--brand-blanco);
+}

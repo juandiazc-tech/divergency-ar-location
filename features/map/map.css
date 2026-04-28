@@ -1,0 +1,95 @@
+/* ============================================================
+   map.css — Minimapa Google Maps: contenedor, controles, marcadores
+   y estados (.expanded, .edit-mode). Lógica en map.js.
+   Las clases .model-pin-wrap y .user-arrow se aplican al div
+   contenido en AdvancedMarkerElement (HTML directo, no Leaflet).
+   El path punteado y el círculo de accuracy ya no usan CSS — sus
+   colores se pasan como opciones al constructor de Polyline/Circle.
+   ============================================================ */
+
+#minimap {
+  position: fixed; bottom: 90px; right: 16px;
+  width: 160px; height: 160px;
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-negro) 40%, transparent);
+  z-index: 1000; border: 2px solid var(--brand-cian);
+  transition: width 0.25s ease, height 0.25s ease,
+              bottom 0.25s ease, right 0.25s ease,
+              border-radius 0.25s ease;
+}
+/* Expandido: "media pantalla" tipo cajón desde abajo */
+#minimap.expanded {
+  width: 100vw; height: 50vh;
+  bottom: 0; right: 0;
+  border-radius: 16px 16px 0 0;
+  border: none;
+  border-top: 2px solid var(--brand-cian);
+}
+#map { width: 100%; height: 100%; background: var(--brand-gris-300); }
+
+#toggle-map {
+  position: absolute; top: 6px; right: 6px;
+  z-index: 1001; width: 32px; height: 32px;
+  border: none; border-radius: 6px;
+  background: var(--brand-blanco);
+  color: var(--brand-azul-medianoche);
+  font-size: 16px; line-height: 1; cursor: pointer;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--brand-negro) 30%, transparent);
+}
+
+#toggle-satellite {
+  position: absolute; top: 6px; right: 44px;
+  z-index: 1001; width: 32px; height: 32px;
+  border: none; border-radius: 6px;
+  background: var(--brand-blanco);
+  color: var(--brand-azul-medianoche);
+  font-family: var(--font-display);
+  font-size: 11px; font-weight: var(--weight-display-bold);
+  letter-spacing: 0.5px;
+  line-height: 1; cursor: pointer;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--brand-negro) 30%, transparent);
+}
+#toggle-satellite.active {
+  background: var(--brand-cian);
+  color: var(--brand-azul-medianoche);
+}
+
+#distance {
+  position: absolute; bottom: 6px; left: 6px;
+  z-index: 1001; padding: 4px 8px;
+  font-size: 12px; font-weight: var(--weight-body-medium);
+  color: var(--brand-blanco);
+  background: color-mix(in srgb, var(--brand-azul-medianoche) 72%, transparent);
+  border-radius: 6px; pointer-events: none;
+  font-family: var(--font-body);
+}
+
+/* Marcadores del minimapa (markup vive en map.js) */
+.model-pin-wrap svg {
+  filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--brand-negro) 50%, transparent));
+  cursor: grab;
+}
+.model-pin-wrap circle {
+  fill: var(--brand-azul-real);
+  stroke: var(--brand-cian);
+  stroke-width: 3;
+}
+.model-pin-wrap svg:active { cursor: grabbing; }
+
+.user-arrow svg {
+  transition: transform 0.18s ease;
+  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--brand-negro) 50%, transparent));
+}
+.user-arrow polygon {
+  fill: var(--brand-cian);
+  stroke: var(--brand-azul-medianoche);
+  stroke-width: 2;
+}
+
+/* Modo edición: highlight cian en lugar del amarillo Material */
+#minimap.edit-mode {
+  border-color: var(--brand-cian);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-cian) 40%, transparent),
+              0 4px 12px color-mix(in srgb, var(--brand-negro) 40%, transparent);
+}
+#minimap.edit-mode #map { cursor: crosshair; }

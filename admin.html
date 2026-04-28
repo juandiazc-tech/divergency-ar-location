@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · GPS Divergency AR</title>
+
+  <link rel="stylesheet" href="shared/tokens.css">
+  <link rel="stylesheet" href="shared/base.css">
+  <link rel="stylesheet" href="features/admin/admin.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+
+  <header class="admin-header">
+    <h1>Admin · Modelos AR</h1>
+    <div class="admin-actions">
+      <button id="btn-reload" type="button" title="Descartar cambios y recargar desde Firestore">↻ Recargar</button>
+      <button id="btn-add-model" type="button" class="primary">+ Agregar modelo</button>
+      <button id="btn-export" type="button" class="primary">💾 Guardar</button>
+    </div>
+  </header>
+
+  <main class="admin-layout">
+    <section class="admin-panel" aria-label="Configuración de modelos">
+      <p class="admin-status" id="admin-status">Cargando…</p>
+      <div id="models-list"></div>
+    </section>
+
+    <section class="admin-map-section" aria-label="Mapa para seleccionar coordenadas">
+      <div class="map-help">
+        <strong>Click en el mapa</strong> para asignar lat/lng a la ubicación seleccionada.
+        Los puntos azules son ubicaciones ya configuradas.
+      </div>
+      <div id="picker-map"></div>
+    </section>
+  </main>
+
+  <!-- Templates clonables (más simple que generar HTML por string) -->
+  <template id="tpl-model">
+    <article class="model-card" data-model-id="">
+      <header class="model-header">
+        <input class="model-name" type="text" placeholder="Nombre del modelo" />
+        <button type="button" class="btn-delete-model" title="Eliminar modelo">🗑</button>
+      </header>
+
+      <div class="model-fields">
+        <label>
+          <span>GLB</span>
+          <select class="model-glb"></select>
+        </label>
+        <label>
+          <span>Escala</span>
+          <input class="model-scale" type="number" step="0.1" min="0.05" />
+        </label>
+        <label>
+          <span>Rotación Y (°)</span>
+          <input class="model-rotation" type="number" step="1" min="0" max="360" />
+        </label>
+        <label>
+          <span>Rango visible (m)</span>
+          <input class="model-visible" type="number" step="1" min="1" />
+        </label>
+      </div>
+
+      <div class="placements-section">
+        <h3>Ubicaciones</h3>
+        <div class="placements-list"></div>
+        <button type="button" class="btn-add-placement">+ Agregar ubicación</button>
+      </div>
+    </article>
+  </template>
+
+  <template id="tpl-placement">
+    <div class="placement-row" data-placement-id="">
+      <label class="placement-active">
+        <input type="radio" name="active-placement" />
+        <span class="placement-label-text">Ubicación</span>
+      </label>
+      <input class="placement-label" type="text" placeholder="Etiqueta (opcional)" />
+      <div class="placement-coords">
+        <input class="placement-lat" type="number" step="any" placeholder="Latitud" />
+        <input class="placement-lng" type="number" step="any" placeholder="Longitud" />
+      </div>
+      <div class="placement-actions">
+        <button type="button" class="btn-use-gps" title="Usar mi ubicación GPS">📍</button>
+        <button type="button" class="btn-delete-placement" title="Eliminar ubicación">🗑</button>
+      </div>
+    </div>
+  </template>
+
+  <script type="module" src="features/admin/admin.js"></script>
+</body>
+</html>

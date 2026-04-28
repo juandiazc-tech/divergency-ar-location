@@ -1,0 +1,25 @@
+# Firebase
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+
+# Dependencias (si algún día se agrega un build step)
+node_modules/
+
+# Variables de entorno y secretos (defensa: hoy no se usan)
+.env
+.env.local
+.env.*.local
+
+# Logs varios
+*.log
+
+# Configuración local del editor / herramientas
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

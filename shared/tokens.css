@@ -1,0 +1,71 @@
+/* ============================================================
+   Divergency AI — design tokens
+   Single source of truth for brand colors, typography, gradients.
+   Never hardcode brand hex values in HTML/CSS — reference these
+   variables. See CLAUDE.md for usage rules and prohibitions.
+   ============================================================ */
+
+:root {
+  /* --- Paleta primaria (manual de marca) --- */
+  --brand-azul-medianoche: #03052c;  /* fondos base — profundidad */
+  --brand-azul-marino:     #010d73;  /* superficies — confianza */
+  --brand-azul-real:       #1d19ab;  /* acento principal — vanguardia */
+  --brand-cian:            #02f3fe;  /* acento brillante — energía */
+
+  /* --- Escala de grises (uso monocromo / texto secundario) --- */
+  --brand-gris-900: #1d1d1b;
+  --brand-gris-500: #706f6f;
+  --brand-gris-300: #c6c6c6;
+
+  /* --- Neutros utilitarios --- */
+  --brand-blanco: #ffffff;
+  --brand-negro:  #000000;
+
+  /* --- Gradientes oficiales (no usar detrás de texto) --- */
+  --brand-grad-tech: linear-gradient(135deg,
+    var(--brand-azul-medianoche)  0%,
+    var(--brand-azul-marino)     35%,
+    var(--brand-azul-real)       65%,
+    var(--brand-cian)           100%);
+
+  --brand-grad-deep: linear-gradient(180deg,
+    var(--brand-azul-medianoche) 0%,
+    var(--brand-azul-real)     100%);
+
+  /* --- Tipografía --- */
+  --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-body:    'Montserrat', system-ui, -apple-system, sans-serif;
+  --weight-display-bold: 700;
+  --weight-body-regular: 400;
+  --weight-body-medium:  500;
+
+  /* --- Archivos de logo (paths) --- */
+  --logo-bicolor-light:     url('../assets/logos/logo-bicolor-light.png');
+  --logo-bicolor-light-alt: url('../assets/logos/logo-bicolor-light-alt.png');
+  --logo-cian:              url('../assets/logos/logo-cian.png');
+  --logo-marino:            url('../assets/logos/logo-marino.png');
+  --logo-blanco:            url('../assets/logos/logo-blanco.png');
+  --logo-isotipo-real:      url('../assets/logos/isotipo-azul-real.png');
+  --logo-isotipo-cian:      url('../assets/logos/isotipo-cian.png');
+  --logo-isotipo-marino:    url('../assets/logos/isotipo-marino.png');
+  --logo-isotipo-blanco:    url('../assets/logos/isotipo-blanco.png');
+
+  /* --- Logo semántico (qué variante usar por contexto)
+     La app es oscura por default → el logo "principal" es cian sobre azul medianoche.
+     Las demás variantes son fallbacks por contexto. --- */
+  --logo-app:               var(--logo-cian);             /* fondo oscuro (identidad principal) */
+  --logo-app-icon:          var(--logo-isotipo-cian);
+  --logo-light-bg:          var(--logo-bicolor-light);    /* fondo claro / docs / exports */
+  --logo-light-icon:        var(--logo-isotipo-real);
+  --logo-mono-light:        var(--logo-blanco);           /* máximo contraste sobre oscuro */
+  --logo-mono-icon:         var(--logo-isotipo-blanco);
+  --logo-mono-dark:         var(--logo-marino);           /* impresión / sobrio sobre claro */
+  --logo-mono-dark-icon:    var(--logo-isotipo-marino);
+
+  /* --- Tamaños canónicos del logo --- */
+  --logo-size-xs:  24px;    /* favicon, badge */
+  --logo-size-sm:  40px;    /* HUD, header móvil */
+  --logo-size-md:  64px;    /* header desktop */
+  --logo-size-lg:  120px;   /* hero / splash */
+  --logo-clear-space: 0.5em;
+}

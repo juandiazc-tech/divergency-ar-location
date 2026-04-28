@@ -1,0 +1,17 @@
+/* ============================================================
+   base.css — Estilos page-agnostic que aplican a cualquier HTML
+   con escena A-Frame/AR.js. Cargar después de tokens.css.
+   ============================================================ */
+
+body {
+  font-family: var(--font-body);
+  color: var(--brand-blanco);
+}
+
+/* A-Frame y AR.js inyectan botones de VR/AR y un modal de orientación.
+   Necesitan !important porque ambos aplican estilos inline. */
+.a-enter-vr,
+.a-enter-ar,
+.a-enter-vr-button,
+.a-enter-ar-button,
+.a-orientation-modal { display: none !important; }
